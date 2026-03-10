@@ -1,3 +1,5 @@
+import DigitalTwinChat from "@/components/DigitalTwinChat";
+
 const journey = [
   {
     company: "Fidelity Investments",
@@ -156,6 +158,9 @@ export default function Home() {
             </a>
             <a className="transition hover:text-white" href="#portfolio">
               Portfolio
+            </a>
+            <a className="transition hover:text-white" href="#digital-twin">
+              Digital Twin
             </a>
             <a className="transition hover:text-white" href="#contact">
               Contact
@@ -383,6 +388,10 @@ export default function Home() {
                 </div>
               ))}
             </div>
+          </section>
+
+          <section id="digital-twin" className="mt-20">
+            <DigitalTwinChat />
           </section>
 
           <section
