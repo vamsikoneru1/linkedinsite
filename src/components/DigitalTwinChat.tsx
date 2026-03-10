@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type ChatMessage = {
   role: "user" | "assistant";
@@ -24,10 +24,52 @@ export default function DigitalTwinChat() {
   ]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [isTyping, setIsTyping] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const typingTimer = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const canSend = input.trim().length > 0 && !isLoading;
+  const canSend = input.trim().length > 0 && !isLoading && !isTyping;
   const lastMessage = messages[messages.length - 1];
+
+  useEffect(() => {
+    return () => {
+      if (typingTimer.current) {
+        clearInterval(typingTimer.current);
+      }
+    };
+  }, []);
+
+  const animateAssistantReply = (reply: string) => {
+    if (typingTimer.current) {
+      clearInterval(typingTimer.current);
+    }
+
+    let index = 0;
+    setIsTyping(true);
+    setMessages((prev) => [...prev, { role: "assistant", content: "" }]);
+
+    typingTimer.current = setInterval(() => {
+      index += Math.max(1, Math.floor(Math.random() * 4));
+      const next = reply.slice(0, index);
+
+      setMessages((prev) => {
+        const updated = [...prev];
+        const lastIndex = updated.length - 1;
+        if (updated[lastIndex]?.role === "assistant") {
+          updated[lastIndex] = { ...updated[lastIndex], content: next };
+        }
+        return updated;
+      });
+
+      if (index >= reply.length) {
+        if (typingTimer.current) {
+          clearInterval(typingTimer.current);
+          typingTimer.current = null;
+        }
+        setIsTyping(false);
+      }
+    }, 24);
+  };
 
   const handleSend = async (message: string) => {
     const trimmed = message.trim();
@@ -62,7 +104,7 @@ export default function DigitalTwinChat() {
       const reply =
         data.reply ||
         "I couldn't generate a response right now. Please try again.";
-      setMessages([...newMessages, { role: "assistant", content: reply }]);
+      animateAssistantReply(reply);
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Unexpected error occurred."
@@ -73,13 +115,13 @@ export default function DigitalTwinChat() {
   };
 
   return (
-    <div className="rounded-3xl border border-slate-800 bg-slate-900/70 p-8">
+    <div className="tilt-card rounded-3xl border border-slate-800 bg-slate-900/70 p-10 lg:p-12">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="font-display text-2xl text-white">
+          <h3 className="font-display text-3xl text-white">
             Digital Twin Chat
           </h3>
-          <p className="mt-2 text-sm text-slate-400">
+          <p className="mt-3 text-base text-slate-400">
             Ask anything about Vamsi&apos;s career, architecture decisions, or
             tech stack.
           </p>
@@ -89,22 +131,28 @@ export default function DigitalTwinChat() {
         </div>
       </div>
 
-      <div className="mt-6 space-y-4">
-        <div className="max-h-[320px] space-y-4 overflow-y-auto rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
-          {messages.map((message, index) => (
-            <div
-              key={`${message.role}-${index}`}
-              className={`rounded-2xl px-4 py-3 text-sm ${
-                message.role === "user"
-                  ? "ml-auto max-w-[85%] bg-cyan-500/10 text-cyan-100"
-                  : "mr-auto max-w-[85%] bg-slate-900 text-slate-200"
-              }`}
-            >
-              {message.content}
-            </div>
-          ))}
+      <div className="mt-8 space-y-5">
+        <div className="max-h-[420px] space-y-4 overflow-y-auto rounded-2xl border border-slate-800 bg-slate-950/60 p-6">
+          {messages.map((message, index) => {
+            const isLatest = index === messages.length - 1;
+            const isAssistant = message.role === "assistant";
+            return (
+              <div
+                key={`${message.role}-${index}`}
+                className={`twin-3d-bubble rounded-2xl px-5 py-4 text-base ${
+                  isAssistant
+                    ? "mr-auto max-w-[85%] bg-slate-900 text-slate-200 twin-3d-assistant twin-3d-text"
+                    : "ml-auto max-w-[85%] bg-cyan-500/10 text-cyan-100 twin-3d-user"
+                } ${isLatest && isAssistant ? "twin-response" : ""} ${
+                  isLatest && isAssistant && isTyping ? "twin-typing" : ""
+                }`}
+              >
+                <span className="twin-3d-text">{message.content}</span>
+              </div>
+            );
+          })}
           {isLoading && (
-            <div className="mr-auto max-w-[85%] rounded-2xl bg-slate-900 px-4 py-3 text-sm text-slate-400">
+            <div className="twin-3d-bubble mr-auto max-w-[85%] rounded-2xl bg-slate-900 px-5 py-4 text-base text-slate-400 twin-3d-assistant">
               Thinking...
             </div>
           )}
@@ -116,7 +164,7 @@ export default function DigitalTwinChat() {
           </div>
         )}
 
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
           <input
             value={input}
             onChange={(event) => setInput(event.target.value)}
@@ -127,19 +175,19 @@ export default function DigitalTwinChat() {
               }
             }}
             placeholder="Ask about architecture decisions, migrations, or tech stack..."
-            className="flex-1 rounded-full border border-slate-800 bg-slate-950/70 px-5 py-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+            className="flex-1 rounded-full border border-slate-800 bg-slate-950/70 px-6 py-4 text-base text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
           />
           <button
             type="button"
             disabled={!canSend}
             onClick={() => handleSend(input)}
-            className="rounded-full bg-cyan-500/90 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-full bg-cyan-500/90 px-8 py-4 text-base font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {isLoading ? "Sending..." : "Send"}
+            {isLoading ? "Sending..." : isTyping ? "Responding..." : "Send"}
           </button>
         </div>
 
-        <div className="flex flex-wrap gap-2 text-xs text-slate-400">
+        <div className="flex flex-wrap gap-3 text-sm text-slate-400">
           {starterPrompts.map((prompt) => (
             <button
               key={prompt}

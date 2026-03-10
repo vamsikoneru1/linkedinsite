@@ -134,8 +134,8 @@ export default function Home() {
   return (
     <div className="relative min-h-screen overflow-hidden">
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-64 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-cyan-500/20 blur-[140px]" />
-        <div className="absolute bottom-0 right-0 h-[420px] w-[420px] translate-x-1/3 rounded-full bg-fuchsia-500/10 blur-[160px]" />
+        <div className="floating-orb absolute -top-64 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-cyan-500/20 blur-[140px]" />
+        <div className="floating-orb delay absolute bottom-0 right-0 h-[420px] w-[420px] translate-x-1/3 rounded-full bg-fuchsia-500/10 blur-[160px]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(30,41,59,0.4),_transparent_55%)]" />
       </div>
 
@@ -217,7 +217,7 @@ export default function Home() {
               {highlights.map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 shadow-[0_0_35px_rgba(15,23,42,0.6)]"
+                  className="tilt-card rounded-2xl border border-slate-800 bg-slate-900/70 p-6 shadow-[0_0_35px_rgba(15,23,42,0.6)]"
                 >
                   <h3 className="font-display text-lg text-white">
                     {item.title}
@@ -232,7 +232,7 @@ export default function Home() {
 
           <section
             id="about"
-            className="mt-20 grid gap-8 rounded-3xl border border-slate-800 bg-slate-900/60 p-10 lg:grid-cols-[1.1fr_0.9fr]"
+            className="tilt-card mt-20 grid gap-8 rounded-3xl border border-slate-800 bg-slate-900/60 p-10 lg:grid-cols-[1.1fr_0.9fr]"
           >
             <div className="space-y-5">
               <h3 className="font-display text-2xl text-white">About me</h3>
@@ -281,35 +281,58 @@ export default function Home() {
                 2014 - Present
               </div>
             </div>
-            <div className="space-y-6">
-              {journey.map((role) => (
-                <div
-                  key={`${role.company}-${role.role}`}
-                  className="relative rounded-3xl border border-slate-800 bg-slate-900/60 p-8"
-                >
-                  <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
-                    <div>
-                      <h4 className="font-display text-xl text-white">
-                        {role.company}
-                      </h4>
-                      <p className="text-sm text-slate-300">{role.role}</p>
-                    </div>
-                    <div className="text-sm text-slate-400">
-                      {role.period} · {role.location}
+            <div className="relative space-y-8">
+              <div className="absolute left-4 top-0 h-full w-px bg-gradient-to-b from-cyan-400/60 via-slate-700/70 to-fuchsia-500/40" />
+              {journey.map((role, index) => {
+                const isCurrent = index === 0;
+                return (
+                  <div
+                    key={`${role.company}-${role.role}`}
+                    className="relative pl-12"
+                  >
+                    <span className="absolute left-[6px] top-8 h-4 w-4 rounded-full border border-cyan-300/80 bg-slate-950 shadow-[0_0_16px_rgba(34,211,238,0.7)]" />
+                    <div className="tilt-card relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/60 p-8">
+                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.12),_transparent_55%)]" />
+                      <div className="relative flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                        <div>
+                          <h4 className="font-display text-xl text-white">
+                            {role.company}
+                          </h4>
+                          <p className="text-sm text-slate-300">{role.role}</p>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.2em] text-slate-400">
+                          {isCurrent && (
+                            <span className="rounded-full border border-cyan-400/60 bg-cyan-500/10 px-3 py-1 text-cyan-200">
+                              Current
+                            </span>
+                          )}
+                          <span className="rounded-full border border-slate-700/70 bg-slate-950/60 px-3 py-1">
+                            {role.period}
+                          </span>
+                          <span className="rounded-full border border-slate-700/70 bg-slate-950/60 px-3 py-1">
+                            {role.location}
+                          </span>
+                        </div>
+                      </div>
+                      <ul className="relative mt-6 grid gap-3 text-sm text-slate-300 md:grid-cols-2">
+                        {role.highlights.map((item) => (
+                          <li
+                            key={item}
+                            className="rounded-2xl border border-slate-800 bg-slate-950/60 px-4 py-3"
+                          >
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
-                  <ul className="mt-4 space-y-2 text-sm text-slate-300">
-                    {role.highlights.map((item) => (
-                      <li key={item}>• {item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </section>
 
           <section className="mt-20 grid gap-8 lg:grid-cols-[1fr_1fr]">
-            <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-8">
+            <div className="tilt-card rounded-3xl border border-slate-800 bg-slate-900/60 p-8">
               <h3 className="font-display text-2xl text-white">
                 Tech Stack Focus
               </h3>
@@ -327,7 +350,7 @@ export default function Home() {
                 ))}
               </div>
             </div>
-            <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-8">
+            <div className="tilt-card rounded-3xl border border-slate-800 bg-slate-900/60 p-8">
               <h3 className="font-display text-2xl text-white">
                 Publications & Education
               </h3>
@@ -376,7 +399,7 @@ export default function Home() {
               {portfolio.map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-3xl border border-slate-800 bg-slate-900/60 p-6"
+                  className="tilt-card rounded-3xl border border-slate-800 bg-slate-900/60 p-6"
                 >
                   <h4 className="font-display text-lg text-white">
                     {item.title}
@@ -396,7 +419,7 @@ export default function Home() {
 
           <section
             id="contact"
-            className="mt-20 rounded-3xl border border-slate-800 bg-slate-900/70 p-10"
+            className="tilt-card mt-20 rounded-3xl border border-slate-800 bg-slate-900/70 p-10"
           >
             <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <div>
