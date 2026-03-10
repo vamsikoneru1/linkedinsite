@@ -1,65 +1,424 @@
-import Image from "next/image";
+const journey = [
+  {
+    company: "Fidelity Investments",
+    role: "Software Developer",
+    period: "May 2022 - Present",
+    location: "Dallas-Fort Worth Metroplex",
+    highlights: [
+      "Modernized the enterprise Brokerage Notification Solution into a cloud-native event-driven platform.",
+      "Designed NextGen architecture for high-volume ingestion, routing, enrichment, and distribution.",
+      "Built Kafka pipelines and AWS-based services for secure, scalable customer alerts.",
+      "Delivered Event Router, Processor, Formatter, and Aggregation services.",
+      "Automated infrastructure with Terraform/Terracore and CI/CD with Jenkins.",
+    ],
+  },
+  {
+    company: "Deloitte",
+    role: "Software Developer",
+    period: "Mar 2022 - May 2022",
+    location: "Dallas, TX",
+    highlights: [
+      "Supported the Integrated Eligibility System (IES) caseworker portal.",
+      "Performed root-cause analysis, debugging, and defect resolution across environments.",
+      "Improved stability and traceability with structured troubleshooting and documentation.",
+    ],
+  },
+  {
+    company: "7-Eleven",
+    role: "Java / AWS R&D Full Stack Software Developer",
+    period: "Sep 2019 - Mar 2022",
+    location: "Irving, TX",
+    highlights: [
+      "Engineered the DEX Fuel Server platform with FSM-driven fueling operations.",
+      "Integrated EMV payment processing and AWS IoT, Lambda, DynamoDB, SNS, SQS.",
+      "Built multi-region resilience and real-time fuel price delivery.",
+    ],
+  },
+  {
+    company: "Cognizant",
+    role: "Programmer Analyst Trainee",
+    period: "Aug 2016 - Jun 2017",
+    location: "Greater Hyderabad Area",
+    highlights: [
+      "Administered TriZetto Facets workflows and resolved module failures.",
+      "Built SQL-based remediation steps and reporting dashboards.",
+      "Collaborated across teams to improve reliability and compliance.",
+    ],
+  },
+  {
+    company: "Delta Technology and Management Services Pvt. Ltd.",
+    role: "Java Developer Intern",
+    period: "Dec 2014 - Jan 2015",
+    location: "India",
+    highlights: [
+      "Built Spring MVC and Hibernate components with REST services.",
+      "Delivered reusable UI modules with JSP, JSTL, and custom tags.",
+      "Implemented IoC/DI patterns and optimized database queries.",
+    ],
+  },
+];
+
+const highlights = [
+  {
+    title: "Enterprise Eventing",
+    description:
+      "Architected a NextGen event routing platform for brokerage alerts with Kafka and AWS-native services.",
+  },
+  {
+    title: "Cloud Modernization",
+    description:
+      "Migrated legacy mainframe workloads to microservices with secure global delivery and WAF protection.",
+  },
+  {
+    title: "Industrial IoT",
+    description:
+      "Built resilient fuel management systems with IoT messaging, EMV payments, and multi-region failover.",
+  },
+];
+
+const coreExpertise = [
+  "Event-driven architecture and streaming pipelines",
+  "AWS cloud-native systems and microservices",
+  "Enterprise modernization and migration strategy",
+  "Secure, scalable notification and workflow platforms",
+  "Reliability engineering with observability and automation",
+];
+
+const techStack = [
+  "Java",
+  "Spring",
+  "Spring Boot",
+  "Kafka",
+  "AWS EKS",
+  "AWS Lambda",
+  "DynamoDB",
+  "SNS/SQS",
+  "CloudFront",
+  "WAF/Shield",
+  "Step Functions",
+  "Terraform",
+  "Terracore",
+  "Jenkins",
+  "Node.js",
+  "SQL/MySQL",
+];
+
+const portfolio = [
+  {
+    title: "NextGen Event Router",
+    summary: "High-volume alert routing for enterprise brokerage platforms.",
+    status: "Case study in progress",
+  },
+  {
+    title: "DEX Fuel Server",
+    summary: "Industrial IoT platform for secure fueling operations.",
+    status: "Architecture brief coming soon",
+  },
+  {
+    title: "Eligibility Modernization",
+    summary: "Workflow stability and data verification systems for public aid.",
+    status: "Delivery notes in progress",
+  },
+];
+
+const languages = [
+  "Telugu (Native or Bilingual)",
+  "English (Full Professional)",
+  "Hindi (Full Professional)",
+  "Tamil",
+];
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="relative min-h-screen overflow-hidden">
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute -top-64 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-cyan-500/20 blur-[140px]" />
+        <div className="absolute bottom-0 right-0 h-[420px] w-[420px] translate-x-1/3 rounded-full bg-fuchsia-500/10 blur-[160px]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(30,41,59,0.4),_transparent_55%)]" />
+      </div>
+
+      <div className="relative">
+        <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 pt-8">
+          <div>
+            <p className="text-xs uppercase tracking-[0.35em] text-slate-400">
+              Enterprise Meets Edgy
+            </p>
+            <h1 className="font-display text-2xl font-semibold text-white">
+              Vamsi Koneru
+            </h1>
+          </div>
+          <nav className="hidden items-center gap-6 text-sm text-slate-300 md:flex">
+            <a className="transition hover:text-white" href="#about">
+              About
+            </a>
+            <a className="transition hover:text-white" href="#journey">
+              Journey
+            </a>
+            <a className="transition hover:text-white" href="#portfolio">
+              Portfolio
+            </a>
+            <a className="transition hover:text-white" href="#contact">
+              Contact
+            </a>
+          </nav>
+        </header>
+
+        <main className="mx-auto w-full max-w-6xl px-6 pb-24 pt-14">
+          <section className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+            <div className="space-y-8">
+              <div className="inline-flex items-center gap-3 rounded-full border border-slate-800 bg-slate-900/60 px-4 py-2 text-xs uppercase tracking-[0.3em] text-slate-300">
+                Java / AWS AI Software Developer
+                <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_12px_rgba(56,189,248,0.9)]" />
+              </div>
+              <div className="space-y-6">
+                <h2 className="font-display text-4xl font-semibold leading-tight text-white md:text-5xl">
+                  Building cloud-native systems that move fast and scale with
+                  precision.
+                </h2>
+                <p className="text-lg text-slate-300">
+                  Experienced Java/AWS developer specializing in enterprise
+                  modernization, event-driven architecture, and resilient
+                  microservices. Focused on high-volume platforms that deliver
+                  real-time customer outcomes.
+                </p>
+                <p className="text-sm text-slate-400">
+                  Dallas, Texas, United States
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-4">
+                <a
+                  className="inline-flex items-center gap-2 rounded-full bg-cyan-500/90 px-6 py-3 text-sm font-semibold text-slate-950 shadow-[0_0_30px_rgba(34,211,238,0.4)] transition hover:bg-cyan-400"
+                  href="https://www.linkedin.com/in/vamsi-koneru-437b8baa/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View LinkedIn
+                </a>
+                <a
+                  className="inline-flex items-center gap-2 rounded-full border border-slate-700/70 bg-slate-900/60 px-6 py-3 text-sm font-semibold text-white transition hover:border-cyan-400/60 hover:text-cyan-200"
+                  href="/vamsi_linkedin.pdf"
+                >
+                  Download Profile PDF
+                </a>
+                <a
+                  className="inline-flex items-center gap-2 rounded-full border border-slate-800 px-6 py-3 text-sm font-semibold text-slate-200 transition hover:border-slate-600"
+                  href="mailto:vamsi.koneru1@gmail.com"
+                >
+                  vamsi.koneru1@gmail.com
+                </a>
+              </div>
+            </div>
+            <div className="flex flex-col gap-6">
+              {highlights.map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 shadow-[0_0_35px_rgba(15,23,42,0.6)]"
+                >
+                  <h3 className="font-display text-lg text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-slate-300">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section
+            id="about"
+            className="mt-20 grid gap-8 rounded-3xl border border-slate-800 bg-slate-900/60 p-10 lg:grid-cols-[1.1fr_0.9fr]"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <div className="space-y-5">
+              <h3 className="font-display text-2xl text-white">About me</h3>
+              <p className="text-slate-300">
+                I design and deliver resilient event-driven platforms that
+                modernize enterprise systems without compromising reliability.
+                From brokerage notifications to industrial IoT, my work centers
+                on secure, scalable cloud-native services that keep customers
+                informed in real time.
+              </p>
+              <p className="text-slate-300">
+                I partner with product, infrastructure, and security teams to
+                translate complex business goals into performant systems with
+                automated delivery pipelines and measurable outcomes.
+              </p>
+            </div>
+            <div className="space-y-4">
+              <h4 className="text-sm uppercase tracking-[0.35em] text-slate-400">
+                Core Expertise
+              </h4>
+              <ul className="space-y-3 text-sm text-slate-200">
+                {coreExpertise.map((item) => (
+                  <li
+                    key={item}
+                    className="rounded-xl border border-slate-800 bg-slate-950/60 px-4 py-3"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          <section id="journey" className="mt-20 space-y-10">
+            <div className="flex items-end justify-between gap-6">
+              <div>
+                <h3 className="font-display text-2xl text-white">
+                  Career Journey
+                </h3>
+                <p className="text-sm text-slate-400">
+                  Building enterprise-scale platforms across finance, retail,
+                  and public services.
+                </p>
+              </div>
+              <div className="hidden rounded-full border border-slate-800 bg-slate-900/50 px-4 py-2 text-xs uppercase tracking-[0.3em] text-slate-300 md:block">
+                2014 - Present
+              </div>
+            </div>
+            <div className="space-y-6">
+              {journey.map((role) => (
+                <div
+                  key={`${role.company}-${role.role}`}
+                  className="relative rounded-3xl border border-slate-800 bg-slate-900/60 p-8"
+                >
+                  <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+                    <div>
+                      <h4 className="font-display text-xl text-white">
+                        {role.company}
+                      </h4>
+                      <p className="text-sm text-slate-300">{role.role}</p>
+                    </div>
+                    <div className="text-sm text-slate-400">
+                      {role.period} · {role.location}
+                    </div>
+                  </div>
+                  <ul className="mt-4 space-y-2 text-sm text-slate-300">
+                    {role.highlights.map((item) => (
+                      <li key={item}>• {item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="mt-20 grid gap-8 lg:grid-cols-[1fr_1fr]">
+            <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-8">
+              <h3 className="font-display text-2xl text-white">
+                Tech Stack Focus
+              </h3>
+              <p className="mt-2 text-sm text-slate-400">
+                Enterprise-grade tools that power secure, scalable delivery.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                {techStack.map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-full border border-slate-800 bg-slate-950/70 px-4 py-2 text-xs uppercase tracking-[0.2em] text-slate-300"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-8">
+              <h3 className="font-display text-2xl text-white">
+                Publications & Education
+              </h3>
+              <div className="mt-6 space-y-4 text-sm text-slate-300">
+                <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
+                  <p className="text-white">
+                    Continuous Bus Monitoring Framework for Indian Open/Public
+                    Transportation
+                  </p>
+                  <p className="mt-1 text-slate-400">Publication</p>
+                </div>
+                <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
+                  <p className="text-white">
+                    Master of Science, Computer Science
+                  </p>
+                  <p className="mt-1 text-slate-400">
+                    University at Albany, SUNY
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
+                  <p className="text-white">
+                    Bachelor of Technology, Computer Science
+                  </p>
+                  <p className="mt-1 text-slate-400">
+                    Amrita Vishwa Vidyapeetham, Coimbatore
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
+                  <p className="text-white">Languages</p>
+                  <p className="mt-2 text-slate-400">
+                    {languages.join(" · ")}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="portfolio" className="mt-20 space-y-8">
+            <div>
+              <h3 className="font-display text-2xl text-white">Portfolio</h3>
+              <p className="text-sm text-slate-400">
+                Reserved for upcoming case studies and delivery snapshots.
+              </p>
+            </div>
+            <div className="grid gap-6 md:grid-cols-3">
+              {portfolio.map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-3xl border border-slate-800 bg-slate-900/60 p-6"
+                >
+                  <h4 className="font-display text-lg text-white">
+                    {item.title}
+                  </h4>
+                  <p className="mt-3 text-sm text-slate-300">{item.summary}</p>
+                  <div className="mt-6 inline-flex rounded-full border border-slate-700/60 bg-slate-950/70 px-4 py-2 text-xs uppercase tracking-[0.2em] text-slate-400">
+                    {item.status}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section
+            id="contact"
+            className="mt-20 rounded-3xl border border-slate-800 bg-slate-900/70 p-10"
           >
-            Documentation
-          </a>
-        </div>
-      </main>
+            <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+              <div>
+                <h3 className="font-display text-2xl text-white">
+                  Let&apos;s build the next enterprise platform.
+                </h3>
+                <p className="mt-2 text-sm text-slate-400">
+                  Open to opportunities in Java, AWS, and event-driven system
+                  design.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-4">
+                <a
+                  className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-slate-200"
+                  href="mailto:vamsi.koneru1@gmail.com"
+                >
+                  Start a conversation
+                </a>
+                <a
+                  className="inline-flex items-center gap-2 rounded-full border border-slate-700/70 bg-slate-950/60 px-5 py-3 text-sm font-semibold text-white transition hover:border-cyan-400/60"
+                  href="https://www.linkedin.com/in/vamsi-koneru-437b8baa/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Connect on LinkedIn
+                </a>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
     </div>
   );
 }
